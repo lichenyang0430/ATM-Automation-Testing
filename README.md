@@ -50,16 +50,16 @@ The following diagram shows the structure and relationships between major classe
 
     - Object-Oriented Programming (OOP) principles form the core of the project design.
     
-    - Single Responsibility Principle (SRP) → Each class handles one clear function.
+    - Single Responsibility Principle (SRP)
     
-    - Encapsulation → Private attributes (e.g., PIN).
+    - Encapsulation
     
-    - Abstraction → Transaction is an abstract base class that defines a common structure for all transaction types.
+    - Abstraction 
     
-    - Polymorphism → Subclasses like WithdrawTransaction and DepositTransaction override the execute() method to provide specific behavior.
-
-    - Open/Closed Principle → New transaction types can be added without altering existing core logic.
-
+    - Polymorphism 
+    
+    - Open/Closed Principle 
+    
     - Object-Oriented Design (OOD) → Classes and relationships are structured for clarity, reusability, and flexibility.
 
     - Software Engineering (SE) practices → The project follows modular design and clean code conventions for maintainability and scalability.
