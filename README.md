@@ -1,3 +1,99 @@
+# ATM 银行模拟系统自动化测试
+
+## 项目简介
+
+本项目基于 Python 面向对象的开源 ATM 银行模拟系统进行二次开发，
+围绕银行核心业务开展功能测试、自动化测试、缺陷修复及代码覆盖率分析。
+
+通过引入参数化测试、边界值测试及 Mock 模拟技术，
+完善原有自动化测试体系，提高测试覆盖率。
+
+## 技术栈
+
+- Python 3.10
+- Pytest 自动化测试框架
+- Unittest.mock 模拟测试
+- Coverage.py 代码覆盖率分析
+- Pytest-html 可视化测试报告
+- Git / GitHub 版本管理
+- VS Code
+
+## 个人贡献
+
+### 1. 自动化测试开发
+
+- 在原有13条测试用例基础上新增8条测试用例。
+- 使用 pytest.mark.parametrize 实现数据驱动测试。
+- 针对取款金额设计边界值测试。
+- 使用 assert 断言验证账户余额及交易记录。
+
+### 2. Mock 模拟测试
+
+- 使用 unittest.mock.patch 模拟用户键盘输入。
+- 实现正确密码登录及错误密码登录自动化验证。
+- 验证登录成功后的菜单调用及错误提示。
+
+### 3. 缺陷定位与修复
+
+通过手动功能测试发现登录密码明文显示问题，
+定位至 CardReader.py 中的用户输入逻辑，
+启用安全输入模式隐藏登录密码，并进行回归验证。
+
+### 4. 代码覆盖率优化
+
+使用 Coverage.py 分析未覆盖代码，
+针对身份认证、读卡器及主程序入口补充自动化测试。
+
+## 测试成果
+
+| 测试指标 | 优化前 | 优化后 |
+| --- | --- | --- |
+| 自动化测试用例 | 13 | 21 |
+| 登录自动化测试 | 0 | 2 |
+| 测试通过率 | 100% | 100% |
+| 身份认证模块覆盖率 | 0% | 100% |
+| 读卡器模块覆盖率 | 0% | 100% |
+| 主程序覆盖率 | 0% | 95% |
+| 整体代码覆盖率 | 35% | 75% |
+
+覆盖率对比基于19条测试和21条测试两次实际测量结果。
+
+## 运行方式
+
+安装依赖
+
+    python -m pip install pytest pytest-html coverage
+
+运行ATM系统
+
+    python main.py
+
+运行自动化测试
+
+    python -m pytest -v
+
+生成HTML测试报告
+
+    python -m pytest --html=report.html --self-contained-html
+
+生成代码覆盖率报告
+
+    python -m coverage run --source=. --omit="test_all.py,*/.venv/*" -m pytest
+    python -m coverage html
+
+## 项目来源
+
+本项目基于以下开源项目进行二次开发。
+
+原作者：Anas Mohamed
+
+原项目：https://github.com/anasmohamed05221/Atm-System-OOP
+
+开源协议：MIT License
+
+---
+
+## 原项目说明
 # 🏧 ATM System (OOP Project in Python)
 
 This project is an **ATM simulation system** built using **Object-Oriented Programming (OOP)** principles and some **Software Engineering & Object-Oriented Design (OOD) concepts**.  
