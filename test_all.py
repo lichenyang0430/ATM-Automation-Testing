@@ -178,3 +178,81 @@ def test_transfer_insufficient_funds(setup_bank, capsys):
     assert "Insufficient funds" in captured.out
     assert acc1.balance == 50
     assert acc2.balance == 0
+
+
+def test_withdraw_all_balance(setup_bank):
+    # 获取测试账户
+    acc1 = setup_bank[2]
+
+    # 设置初始余额为500
+    acc1.balance = 500
+
+    # 创建一笔500元的取款交易
+    transaction = WithdrawTransaction(500)
+
+    # 执行取款操作
+    transaction.execute(acc1)
+
+    # 验证取款后余额是否为0
+    assert acc1.balance == 0
+
+    # 验证最后一条交易记录是否为取款
+    assert acc1.transaction_history[-1].transaction_type.value == "Withdraw"
+
+@pytest.mark.parametrize("balance, amount, expected", [
+    (500, 100, 400),
+    (500, 499, 1),
+    (500, 500, 0),
+    (500, 501, 500),
+    (500, 1000, 500),
+])
+def test_withdraw_multiple(setup_bank, balance, amount, expected):
+    # 获取测试账户
+    acc1 = setup_bank[2]
+
+    # 设置初始余额
+    acc1.balance = balance
+
+    # 执行取款操作
+    transaction = WithdrawTransaction(amount)
+    transaction.execute(acc1)
+
+    # 验证最终余额
+    assert acc1.balance == expected
+
+from unittest.mock import patch
+from main import main
+
+
+def test_login_success():
+    # 模拟输入正确密码
+    with patch("getpass.getpass", return_value="0000") as pin_input:
+
+        # 模拟进入菜单后选择7退出
+        with patch("builtins.input", side_effect=["7"]) as menu:
+            main()
+
+    # 验证调用了隐藏密码输入功能
+    pin_input.assert_called_once()
+
+    # 验证成功进入主菜单
+    menu.assert_called_once()
+    assert "Choose an option" in menu.call_args.args[0]
+
+
+def test_login_failed(capsys):
+    # 模拟输入错误密码
+    with patch("getpass.getpass", return_value="1234"):
+
+        # 监控程序是否进入主菜单
+        with patch("builtins.input") as menu:
+            main()
+
+    # 获取屏幕输出
+    captured = capsys.readouterr()
+
+    # 验证错误提示
+    assert "Invalid card or PIN." in captured.out
+
+    # 验证没有进入主菜单
+    menu.assert_not_called()

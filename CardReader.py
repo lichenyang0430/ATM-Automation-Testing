@@ -15,7 +15,7 @@ class CardReader:
         """
         Insert a card and authenticate the user.
         """
-        pin = self.atm.keypad.get_input("Please enter your PIN: ")
+        pin = self.atm.keypad.get_input("Please enter your PIN: ", secure=True)
         account = self.authenticator.authenticate(card.number, pin)
         if account:
             self.atm.display_main_menu(account)
